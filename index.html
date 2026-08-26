@@ -2,474 +2,378 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Zenaria's Art Commissions</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cherlyn A. Angcap | Digital Artist Portfolio</title>
+  <meta name="description" content="Cherlyn A. Angcap is a digital artist and illustrator creating expressive anime, chibi, and semi-realistic character artwork." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Header -->
   <header class="main-header">
     <div class="container">
-      <div class="logo">
-        <h1>Zenaria</h1>
-      </div>
+      <a class="logo" href="#home" aria-label="Cherlyn A. Angcap home">
+        <span class="logo-mark">C</span>
+        <span class="logo-text">Cherlyn A. Angcap</span>
+      </a>
 
-      <div class="hamburger-icon" id="hamburger">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="#333" viewBox="0 0 24 24">
-          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <button class="hamburger-icon" id="hamburger" type="button" aria-label="Open navigation menu" aria-controls="slideMenu" aria-expanded="false">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
 
-      <nav class="slide-menu" id="slideMenu">
+      <nav class="slide-menu" id="slideMenu" aria-label="Mobile navigation">
         <ul>
           <li><a href="#home">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#policy">Policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <nav class="main-nav">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#policy">Policy</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="social-icons">
-        <a href="https://www.tiktok.com/@its_zenaria_?_r=1&_t=ZS-93gmOvS03xS" target="_blank">
+      <div class="social-icons" aria-label="Social links">
+        <a href="https://www.tiktok.com/@its_zenaria_?_r=1&_t=ZS-93gmOvS03xS" target="_blank" rel="noreferrer" aria-label="TikTok">
           <i class="fa-brands fa-tiktok"></i>
         </a>
-        <a href="#" target="_blank">
+        <a href="#" target="_blank" rel="noreferrer" aria-label="Instagram">
           <i class="fab fa-instagram"></i>
         </a>
-        <a href="#" target="_blank">
+        <a href="#" target="_blank" rel="noreferrer" aria-label="YouTube">
           <i class="fa-brands fa-youtube"></i>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Home Section -->
-  <section class="home" id="home">
-    <div class="home-content">
-      <h1>Hi, I'm <span>ZENARIA</span></h1>
-      <h3>OPEN FOR COMMISSIONS !!!</h3>
-      <p>
-        Support a Starving Artist! Okay, not starving, but definitely snack-deprived. 
-        I create vibrant, expressive art that brings your ideas to life. Let's create something amazing together!
-      </p>
-      <div class="btn-1">
-      <a href="gallery.html" class="cta-button">View Gallery</a>
-      <a href="#contact" class="cta-button">Get Your Commission</a>
+  <main>
+    <section class="home" id="home">
+      <div class="home-content reveal">
+        <p class="eyebrow">Digital Artist & Illustrator</p>
+        <h1>Character art with expressive detail and a clean portfolio finish.</h1>
+        <p class="hero-copy">
+          I create anime, chibi, and semi-realistic illustrations for original characters, profile art, and personal projects. Each piece is shaped around personality, mood, and clear visual storytelling.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="cta-button">View Work</a>
+          <a href="#contact" class="cta-button cta-button-secondary">Start a Project</a>
         </div>
-    </div>
-    <div class="home-img">
-      <img src="img/zena.png" alt="Artwork example">
-    </div>
-  </section>
+        <div class="hero-stats" aria-label="Portfolio highlights">
+          <div><strong>3</strong><span>Core styles</span></div>
+          <div><strong>35+</strong><span>Gallery pieces</span></div>
+          <div><strong>100%</strong><span>Original artwork</span></div>
+        </div>
+      </div>
 
-  <!-- About Section - Split Screen Design -->
-  <section id="about" class="about">
-    <div class="section-title">
-      <h2>About Me</h2>
-      <div class="title-decoration"></div>
-      <p>Learn about my artistic journey and what I can create for you</p>
-    </div>
-    <div class="about-content">
-      <div class="about-left">
-        <div class="floating-element floating-1"></div>
-        <div class="floating-element floating-2"></div>
-        <div class="floating-element floating-3"></div>
-        
-        <div class="profile-section">
-          <div class="profile-image"><img src="img/zena.png" alt=""></div>
-          <div class="profile-info">
-            <h2>Zenaria</h2>
-            <p>Digital Artist & Illustrator</p>
+      <div class="hero-showcase reveal">
+        <img class="hero-main-art" src="img/zena.png" alt="Featured Cherlyn A. Angcap character artwork" />
+        <div class="hero-card hero-card-top">
+          <span>Featured</span>
+          <strong>Character Illustration</strong>
+        </div>
+        <div class="hero-card hero-card-bottom">
+          <span>Available for</span>
+          <strong>Personal commissions</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="section-heading reveal">
+        <p class="section-kicker">Selected Work</p>
+        <h2>Recent portfolio pieces</h2>
+        <a href="gallery.html" class="text-link">Open full gallery <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card large reveal">
+          <img src="img/semi_realistic_anime/ROYALTY_20250509011601.png" alt="Semi-realistic anime artwork" />
+          <div class="work-info">
+            <span>Semi Realistic</span>
+            <h3>Rendered Character Art</h3>
           </div>
-          
-          <div class="about-text">
-            <p>Hello everyone! I'm slowly getting back into commissions again!</p>
-            <p>My art style's still a bit all over the place. I haven't settled into one specific style yet because I'm still figuring out what feels right for me. But I thought... maybe doing commissions and getting feedback from you guys could help me grow and find my direction.</p>
+        </article>
+        <article class="work-card reveal">
+          <img src="img/anime/Untitled532_20250619125732.png" alt="Anime character artwork" />
+          <div class="work-info">
+            <span>Anime</span>
+            <h3>Expressive Portrait</h3>
+          </div>
+        </article>
+        <article class="work-card reveal">
+          <img src="img/chibi/Untitled480.png" alt="Chibi character artwork" />
+          <div class="work-info">
+            <span>Chibi</span>
+            <h3>Stylized Character</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="section-heading centered reveal">
+        <p class="section-kicker">Services</p>
+        <h2>Illustration support for character-focused projects</h2>
+        <p>Flexible options for personal art, profile visuals, and original character presentation.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <i class="fas fa-user-pen"></i>
+          <h3>Character Portraits</h3>
+          <p>Polished bust and halfbody artwork designed around expression, palette, and personality.</p>
+        </article>
+        <article class="service-card reveal">
+          <i class="fas fa-palette"></i>
+          <h3>Style Exploration</h3>
+          <p>Anime, chibi, and semi-realistic directions with room to match the tone of your idea.</p>
+        </article>
+        <article class="service-card reveal">
+          <i class="fas fa-layer-group"></i>
+          <h3>Character Add-ons</h3>
+          <p>Props, pets, simple backgrounds, and extra character details for a more complete piece.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about-layout">
+        <div class="about-image reveal">
+          <img src="img/ze.png" alt="Cherlyn A. Angcap artwork portrait" />
+        </div>
+        <div class="about-copy reveal">
+          <p class="section-kicker">About Cherlyn</p>
+          <h2>Growing a distinctive illustration voice through character work.</h2>
+          <p>
+            I am a digital artist focused on expressive character illustration. My work moves between anime, chibi, and semi-realistic styles while keeping the focus on emotion, silhouette, and a clear finished presentation.
+          </p>
+          <p>
+            I enjoy building artwork from a client's character idea into something personal, readable, and portfolio-ready.
+          </p>
+          <div class="about-tags" aria-label="Art specialties">
+            <span>Anime</span>
+            <span>Chibi</span>
+            <span>Semi-realistic</span>
+            <span>Character design</span>
           </div>
         </div>
       </div>
-      
-      <div class="about-right">
-        <div class="offerings-container">
-          <h3 class="offerings-title">WHAT I OFFER</h3>
-          <div class="offering-grid">
-            <div class="offering-card">
-              <h4><i class="fas fa-paint-brush"></i> Commission Types</h4>
-              <ul>
-                <li>Bust | Halfbody | Fullbody</li>
-              </ul>
+    </section>
+
+    <section class="process-section">
+      <div class="section-heading centered reveal">
+        <p class="section-kicker">Process</p>
+        <h2>A clear path from idea to finished artwork</h2>
+      </div>
+
+      <div class="process-grid">
+        <article class="process-step reveal">
+          <span>01</span>
+          <h3>Brief</h3>
+          <p>Share character references, style direction, mood, and the purpose of the artwork.</p>
+        </article>
+        <article class="process-step reveal">
+          <span>02</span>
+          <h3>Sketch</h3>
+          <p>The composition and expression are shaped first so the piece has a strong foundation.</p>
+        </article>
+        <article class="process-step reveal">
+          <span>03</span>
+          <h3>Finish</h3>
+          <p>Color, rendering, and final polish bring the artwork into a clean deliverable state.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="contact-layout">
+        <div class="contact-copy reveal">
+          <p class="section-kicker">Contact</p>
+          <h2>Have a character idea ready?</h2>
+          <p>Send the details and I will review the concept, style direction, and scope.</p>
+          <div class="contact-details">
+            <a href="mailto:morizayne@gmail.com"><i class="fas fa-envelope"></i> morizayne@gmail.com</a>
+            <a href="gallery.html"><i class="fas fa-images"></i> Browse full gallery</a>
+          </div>
+        </div>
+
+        <div class="contact-form reveal">
+          <form method="POST" id="form">
+            <input type="hidden" name="access_key" value="1faa8a37-89c1-4175-991f-8b3a17c5985d" />
+
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" type="text" name="name" placeholder="Your name" required data-validate="Please enter your name" />
             </div>
-            
-            <div class="offering-card">
-              <h4><i class="fas fa-palette"></i> Styles</h4>
-              <ul>
-                <li>Flat Color / Full Render</li>
-                <li>(Outline included in final submission for FREE)</li>
-              </ul>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="your@email.com" required data-validate="Please enter a valid email" />
             </div>
-            
-            <div class="offering-card">
-              <h4><i class="fas fa-plus-circle"></i> Add-ons</h4>
-              <ul>
-                <li>Props, Pets, Backgrounds</li>
-                <li>Extra Characters</li>
-              </ul>
+
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea id="message" name="message" placeholder="Tell me about the character, style, pose, mood, deadline, and references." required data-validate="Please write your message"></textarea>
             </div>
-          </div>
+
+            <input type="checkbox" name="botcheck" class="hidden" />
+
+            <button type="submit">Send Inquiry</button>
+            <div id="loading-spinner" class="loading-spinner" aria-hidden="true">
+              <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <div id="result" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-
-  <!-- Policy Section -->
-  <section id="policy" class="policy">
-    <div class="section-title">
-      <h2>Payment Policy</h2>
-      <div class="title-decoration"></div>
-      <p>Clear guidelines to ensure a smooth transaction process</p>
-    </div>
-    
-    <div class="policy-grid">
-      <div class="policy-card">
-        <h3>Payment Methods</h3>
-        <div class="policy-point">
-          <i class="fas fa-check-circle"></i>
-          <div class="point-content">
-            <h4>PayPal & Gcash only</h4>
-            <p><strong>PayPal Email:</strong> morizayne@gmail.com</p>
-          </div>
-        </div>
-        <div class="policy-point">
-          <i class="fas fa-money-check-alt"></i>
-          <div class="point-content">
-            <h4>50% upfront payment</h4>
-            <p>Required before I begin the sketch</p>
-          </div>
-        </div>
-        <div class="policy-point">
-          <i class="fas fa-file-invoice-dollar"></i>
-          <div class="point-content">
-            <h4>50% final payment</h4>
-            <p>Required before sending final file</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="policy-card">
-        <h3>Important Notes</h3>
-        <div class="policy-point">
-          <i class="fas fa-check"></i>
-          <div class="point-content">
-            <h4>Screenshot required</h4>
-            <p>Please send screenshot of your PayPal receipt</p>
-          </div>
-        </div>
-        <div class="policy-point">
-          <i class="fas fa-check"></i>
-          <div class="point-content">
-            <h4>Verification process</h4>
-            <p>I will verify payment in my account before beginning</p>
-          </div>
-        </div>
-        <div class="policy-point">
-          <i class="fas fa-times"></i>
-          <div class="point-content">
-            <h4>Email proofs not accepted</h4>
-            <p>I do not accept email proofs alone</p>
-          </div>
-        </div>
-        <div class="policy-point">
-          <i class="fas fa-times"></i>
-          <div class="point-content">
-            <h4>No refunds after start</h4>
-            <p>No refunds once I begin sketching</p>
-          </div>
-        </div>
-      </div>
-
-
-    </div>
-    
-    <div class="policy-note">
-      This policy helps prevent scams and protects both you and me from payment errors or fraud.
-    </div>
-
-    <div class="expectations-section">
-      <div class="section-title">
-        <h2>What You Can Expect</h2>
-        <div class="title-decoration"></div>
-        <p>Transparency and quality in every commission</p>
-      </div>
-      <div class="expectations-grid">
-        <div class="expectation-item">
-          <i class="fas fa-paint-brush"></i>
-          <div class="expectation-content">
-            <h4>100% original artwork created just for you</h4>
-            <p>No traces, references, or copied art</p>
-          </div>
-        </div>
-        <div class="expectation-item">
-          <i class="fas fa-video"></i>
-          <div class="expectation-content">
-            <h4>Speedpaint of the entire process</h4>
-            <p>Will be sent to you once full payment is made</p>
-          </div>
-        </div>
-        <div class="expectation-item">
-          <i class="fas fa-handshake"></i>
-          <div class="expectation-content">
-            <h4>Professional and fair approach</h4>
-            <p>For every commission</p>
-          </div>
-        </div>
-      </div>
-      <p class="thank-you">Thank you so much for supporting me!</p>
-    </div>
-  </section>
-
-  
-
-  <!-- Contact Section -->
- <section id="contact" class="contact">
-  <div class="section-title">
-    <h2>Contact Me</h2>
-    <div class="title-decoration"></div>
-    <p>Ready to commission? Let's create something amazing together!</p>
-  </div>
-
-  <div class="contact-form">
-    <form method="POST" id="form">
-      <input type="hidden" name="access_key" value="1faa8a37-89c1-4175-991f-8b3a17c5985d">
-
-      <div class="form-group">
-        <input type="text" name="name" placeholder="Your Name" required data-validate="Please enter your name" />
-      </div>
-
-      <div class="form-group">
-        <input type="email" name="email" placeholder="Your Email" required data-validate="Please enter a valid email" />
-      </div>
-
-      <div class="form-group">
-        <textarea name="message" placeholder="Tell me about your commission idea, including character details, style preferences, and any special requests..." required data-validate="Please write your message" ></textarea>
-      </div>
-
-      <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
-
-      <button type="submit">Submit Form</button>
-
-      <div id="loading-spinner" style="display:none; text-align:center; margin-top:10px;">
-  <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: var(--primary);"></i>
-</div>
-
-      <div id="result" style="text-align: center; margin-top: 20px; color: var(--primary); font-weight: 500;"></div>
-    </form>
-  </div>
-</section>
-
-
-  <!-- Footer -->
   <footer>
     <div class="footer-content">
-      <div class="footer-logo">ZEN<span>ARIA</span></div>
-      <h3>Ready to commission me?</h3>
-      <p>Send me an email at: morizayne@gmail.com</p>
-      
+      <a class="footer-logo" href="#home">Cherlyn <span>A. Angcap</span></a>
+      <p>Digital artist and illustrator creating expressive character artwork.</p>
       <div class="social-icons footer-social">
-        <a href="#" target="_blank">
+        <a href="#" target="_blank" rel="noreferrer" aria-label="Twitter">
           <i class="fab fa-twitter"></i>
         </a>
-        <a href="#" target="_blank">
+        <a href="#" target="_blank" rel="noreferrer" aria-label="Instagram">
           <i class="fab fa-instagram"></i>
         </a>
-        <a href="#" target="_blank">
+        <a href="#" target="_blank" rel="noreferrer" aria-label="ArtStation">
           <i class="fab fa-artstation"></i>
         </a>
-        <a href="#" target="_blank">
-          <i class="fab fa-patreon"></i>
+        <a href="https://www.tiktok.com/@its_zenaria_?_r=1&_t=ZS-93gmOvS03xS" target="_blank" rel="noreferrer" aria-label="TikTok">
+          <i class="fa-brands fa-tiktok"></i>
         </a>
       </div>
-      
       <div class="copyright">
-        <p>&copy; 2025 Zenaria Art Commissions. All rights reserved.</p>
+        <p>&copy; 2026 Cherlyn A. Angcap. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <script>
-    // Mobile menu toggle
-    const hamburger = document.getElementById('hamburger');
-    const slideMenu = document.getElementById('slideMenu');
-    const header = document.querySelector('header');
+    const hamburger = document.getElementById("hamburger");
+    const slideMenu = document.getElementById("slideMenu");
+    const header = document.querySelector(".main-header");
+    const hamburgerIcon = hamburger.querySelector("i");
 
-    hamburger.addEventListener('click', () => {
-      slideMenu.style.right = slideMenu.style.right === '0px' ? '-100%' : '0px';
+    function setMenuState(isOpen) {
+      slideMenu.classList.toggle("is-open", isOpen);
+      hamburger.classList.toggle("is-open", isOpen);
+      hamburger.setAttribute("aria-expanded", String(isOpen));
+      hamburger.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      hamburgerIcon.className = isOpen ? "fas fa-times" : "fas fa-bars";
+    }
+
+    hamburger.addEventListener("click", () => {
+      setMenuState(!slideMenu.classList.contains("is-open"));
     });
 
-    // Close menu when clicking on a link
-    const menuLinks = document.querySelectorAll('.slide-menu a');
-    menuLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        slideMenu.style.right = '-100%';
+    document.querySelectorAll(".slide-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        setMenuState(false);
       });
     });
 
-    // Close menu when resizing to desktop
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768) {
-        slideMenu.style.right = '-100%';
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1040) {
+        setMenuState(false);
       }
     });
 
-    // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          window.scrollTo({
-            top: target.offsetTop - 80,
-            behavior: 'smooth'
-          });
+      anchor.addEventListener("click", event => {
+        const target = document.querySelector(anchor.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        window.scrollTo({
+          top: target.offsetTop - 82,
+          behavior: "smooth"
+        });
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
         }
       });
-    });
+    }, { threshold: 0.15 });
 
-    // Header scroll effect
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
-
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
 
     function validateForm(form) {
-  const fields = form.querySelectorAll("[required]");
-  let valid = true;
-
-  fields.forEach(field => {
-    const errorMsg = field.dataset.validate;
-    if (!field.value.trim()) {
-      field.style.borderColor = "red";
-      field.placeholder = errorMsg || "This field is required";
-      valid = false;
-    } else {
-      field.style.borderColor = "#E2E8F0"; // reset border
-    }
-  });
-
-  return valid;
-}
-
-
-
-    // Form submission
-  const form = document.getElementById('form');
-const result = document.getElementById('result');
-const spinner = document.getElementById('loading-spinner');
-
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  if (!validateForm(form)) {
-    result.innerHTML = "❌ Please fill out all required fields.";
-    return;
-  }
-
-  const formData = new FormData(form);
-  const object = Object.fromEntries(formData);
-  const json = JSON.stringify(object);
-
-  result.innerHTML = "";
-  spinner.style.display = "block";
-
-  fetch('https://api.web3forms.com/submit', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: json
-  })
-  .then(async (response) => {
-    const json = await response.json();
-    spinner.style.display = "none";
-    if (response.status === 200) {
-      result.innerHTML = "✅ Form submitted successfully!";
-    } else {
-      result.innerHTML = `❌ ${json.message}`;
-    }
-  })
-  .catch(error => {
-    spinner.style.display = "none";
-    console.error(error);
-    result.innerHTML = "❌ Something went wrong!";
-  })
-  .finally(() => {
-    form.reset();
-    setTimeout(() => {
-      result.style.display = "none";
-    }, 3000);
-  });
-});
-
-
-    // Simple animation on scroll
-    const animateOnScroll = () => {
-      const elements = document.querySelectorAll('.section-title, .pricing-table, .policy-card, .gallery-card, .offering-card');
-      
-      elements.forEach(element => {
-        const elementPosition = element.getBoundingClientRect().top;
-        const screenPosition = window.innerHeight / 1.3;
-        
-        if (elementPosition < screenPosition) {
-          element.style.opacity = 1;
-          element.style.transform = 'translateY(0)';
+      let valid = true;
+      form.querySelectorAll("[required]").forEach(field => {
+        if (!field.value.trim()) {
+          field.classList.add("has-error");
+          valid = false;
+        } else {
+          field.classList.remove("has-error");
         }
       });
-    };
+      return valid;
+    }
 
-    // Set initial state for animated elements
-    document.querySelectorAll('.section-title, .pricing-table, .policy-card, .gallery-card, .offering-card').forEach(el => {
-      el.style.opacity = 0;
-      el.style.transform = 'translateY(30px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    const form = document.getElementById("form");
+    const result = document.getElementById("result");
+    const spinner = document.getElementById("loading-spinner");
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      result.className = "";
+      result.textContent = "";
+
+      if (!validateForm(form)) {
+        result.className = "error";
+        result.textContent = "Please fill out all required fields.";
+        return;
+      }
+
+      spinner.classList.add("show");
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      })
+        .then(async response => {
+          const data = await response.json();
+          spinner.classList.remove("show");
+          if (response.status === 200) {
+            result.className = "success";
+            result.textContent = "Inquiry sent successfully.";
+            form.reset();
+          } else {
+            result.className = "error";
+            result.textContent = data.message || "Something went wrong.";
+          }
+        })
+        .catch(() => {
+          spinner.classList.remove("show");
+          result.className = "error";
+          result.textContent = "Something went wrong. Please try again.";
+        });
     });
-
-    // Add scroll event listener
-    window.addEventListener('scroll', animateOnScroll);
-    // Trigger once on load
-    window.addEventListener('load', animateOnScroll);
   </script>
-
-  <script>
-window.addEventListener('scroll', () => {
-  const form = document.querySelector('.contact-form');
-  const formTop = form.getBoundingClientRect().top;
-  const triggerBottom = window.innerHeight * 0.85;
-
-  if (formTop < triggerBottom) {
-    form.classList.add('show');
-  }
-});
-</script>
-
 </body>
 </html>

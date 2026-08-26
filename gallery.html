@@ -2,170 +2,243 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Zenaria Gallery</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cherlyn A. Angcap Gallery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
-
-    Scrollbar hidden but scroll still works
-body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #f0f0f0;
-  overflow-y: scroll;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-body::-webkit-scrollbar {
-  display: none;
-}
-
-
     :root {
-      --primary: #7C3AED;
-      --secondary: #C084FC;
-      --light: #F3E8FF;
-      --bg-light: #F9F9F9;
-      --bg-dark: #1a1a1a;
-      --text-light: #f1f1f1;
-      --text-dark: #222;
+      --ink: #211f2a;
+      --muted: #686172;
+      --paper: #fffaf7;
+      --surface: #ffffff;
+      --surface-soft: #f6efe9;
+      --primary: #9d4edd;
+      --rose: #e85d75;
+      --mint: #3aa889;
+      --line: rgba(33, 31, 42, 0.12);
+      --shadow: 0 18px 50px rgba(33, 31, 42, 0.13);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: var(--bg-light);
-      color: var(--text-dark);
-      transition: background 0.3s, color 0.3s;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at top left, rgba(232, 93, 117, 0.14), transparent 30rem),
+        linear-gradient(180deg, #fffaf7 0%, #f7f1ec 100%);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(15px, 1.6vw, 16px);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     body.dark {
-      background: var(--bg-dark);
-      color: var(--text-light);
+      --ink: #f9f3ff;
+      --muted: #c8bed0;
+      --paper: #18151d;
+      --surface: #231f2a;
+      --surface-soft: #302a39;
+      --line: rgba(255, 255, 255, 0.14);
+      background:
+        radial-gradient(circle at top left, rgba(157, 78, 221, 0.24), transparent 28rem),
+        linear-gradient(180deg, #18151d 0%, #211d28 100%);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(58, 168, 137, 0.48);
+      outline-offset: 3px;
     }
 
     .topbar {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      background: inherit;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 20px;
       z-index: 100;
-      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px max(18px, calc((100vw - 1220px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(18px);
     }
 
-    .back-btn {
-      background: none;
-      border: none;
-      font-size: 1.2rem;
-      cursor: pointer;
-      color: var(--primary);
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn,
+    .toggle-mode {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(33, 31, 42, 0.07);
+    }
+
+    .icon-btn {
+      width: 42px;
+      text-decoration: none;
     }
 
     .toggle-mode {
-      background: var(--primary);
-      border: none;
-      color: white;
-      padding: 8px 16px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: bold;
+      gap: 8px;
+      padding: 0 15px;
+      font-weight: 800;
     }
 
-    .search-bar,
-    .filter-buttons {
+    .gallery-hero {
+      width: min(1220px, calc(100% - 36px));
+      margin: 48px auto 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 20px;
+    }
+
+    .gallery-hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.05rem;
+    }
+
+    .gallery-hero h1 {
+      font-size: clamp(2.15rem, 7vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .count-pill {
+      min-width: 112px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(33, 31, 42, 0.08);
+    }
+
+    .count-pill strong,
+    .count-pill span {
+      display: block;
+    }
+
+    .count-pill strong {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .count-pill span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .controls {
       position: sticky;
-      top: 60px;
-      background: inherit;
-      z-index: 99;
+      top: 71px;
+      z-index: 90;
+      width: min(1220px, calc(100% - 36px));
+      margin: 0 auto 28px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 28px rgba(33, 31, 42, 0.08);
     }
 
-    .search-bar {
-      text-align: center;
-      margin: 80px auto 10px;
-      padding: 10px 0;
+    .search-wrap {
+      position: relative;
     }
 
-    .search-bar input {
-      width: 300px;
-      max-width: 90%;
-      padding: 10px;
-      border-radius: 20px;
-      border: 1px solid #ccc;
-      outline: none;
+    .search-wrap i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      color: var(--muted);
+      transform: translateY(-50%);
+    }
+
+    .search-wrap input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px 0 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
     }
 
     .filter-buttons {
-      text-align: center;
-      margin: 0 auto 10px;
-      padding-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .filter-buttons button {
-      background: #eee;
-      border: none;
-      padding: 10px 18px;
-      margin: 5px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--primary);
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
     .filter-buttons button.active,
     .filter-buttons button:hover {
-      background: var(--primary);
-      color: white;
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-1px);
     }
 
     .gallery-grid {
+      width: min(1220px, calc(100% - 36px));
       column-count: 4;
-      column-gap: 15px;
-      max-width: 1300px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    @media (max-width: 1100px) {
-      .gallery-grid { column-count: 3; }
-    }
-
-    @media (max-width: 800px) {
-      .gallery-grid { column-count: 2; }
-    }
-
-    @media (max-width: 600px) {
-      .gallery-grid { column-count: 1; }
+      column-gap: 18px;
+      margin: 0 auto 60px;
     }
 
     .gallery-card {
-      background: white;
-      border-radius: 15px;
-      margin-bottom: 15px;
       display: inline-block;
       width: 100%;
+      margin: 0 0 18px;
       overflow: hidden;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeIn 0.6s forwards;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 8px 26px rgba(33, 31, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    body.dark .gallery-card {
-      background: #2a2a2a;
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
     }
 
     .gallery-card.hide {
@@ -175,34 +248,58 @@ body::-webkit-scrollbar {
     .gallery-img img {
       width: 100%;
       height: auto;
-      display: block;
-      cursor: pointer;
+      cursor: zoom-in;
     }
 
     .gallery-info {
-      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
     }
 
     .gallery-info h3 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-      color: var(--primary);
+      font-size: 0.95rem;
+      line-height: 1.25;
     }
 
-    .gallery-info p {
-      font-size: 0.9rem;
-      margin: 0;
-      color: #666;
+    .gallery-info span {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(157, 78, 221, 0.12);
+      color: var(--primary);
+      font-size: 0.73rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .empty-state {
+      display: none;
+      width: min(600px, calc(100% - 36px));
+      margin: 30px auto 70px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state.show {
+      display: block;
     }
 
     .modal {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.9);
-      justify-content: center;
-      align-items: center;
       z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      background: rgba(12, 10, 16, 0.9);
     }
 
     .modal.show {
@@ -210,156 +307,325 @@ body::-webkit-scrollbar {
     }
 
     .modal img {
-      max-width: 90%;
-      max-height: 90%;
-      border-radius: 10px;
+      max-width: min(96vw, 1200px);
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.48);
     }
 
     .modal-close {
       position: absolute;
-      top: 20px;
-      right: 30px;
-      color: white;
-      font-size: 2rem;
+      top: 18px;
+      right: 18px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.8rem;
+      line-height: 1;
       cursor: pointer;
+    }
+
+    @media (max-width: 1080px) {
+      .gallery-grid {
+        column-count: 3;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .gallery-hero {
+        grid-template-columns: 1fr;
+        margin-top: 34px;
+      }
+
+      .gallery-hero h1 {
+        font-size: clamp(2.05rem, 10vw, 3.8rem);
+      }
+
+      .gallery-hero p {
+        font-size: 1rem;
+      }
+
+      .count-pill {
+        width: 100%;
+      }
+
+      .gallery-grid {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        padding-inline: 14px;
+      }
+
+      .toggle-mode span {
+        display: none;
+      }
+
+      .gallery-grid {
+        column-count: 1;
+        width: min(100% - 28px, 1220px);
+        margin-bottom: 42px;
+      }
+
+      .gallery-hero,
+      .controls {
+        width: min(100% - 28px, 1220px);
+      }
+
+      .controls {
+        top: 67px;
+        padding: 12px;
+      }
+
+      .filter-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filter-buttons button {
+        width: 100%;
+        min-height: 36px;
+        padding: 0 10px;
+        font-size: 0.86rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .gallery-hero,
+      .controls,
+      .gallery-grid {
+        width: min(100% - 22px, 1220px);
+      }
+
+      .gallery-hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .gallery-hero p,
+      .empty-state {
+        font-size: 0.95rem;
+      }
+
+      .search-wrap input {
+        min-height: 44px;
+      }
+
+      .filter-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-info {
+        padding: 10px 11px;
+      }
+
+      .gallery-info h3 {
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <button class="back-btn" onclick="history.back()">
+  <header class="topbar">
+    <a class="icon-btn" href="index.html" aria-label="Back to home">
       <i class="fas fa-arrow-left"></i>
-    </button>
-    <button class="toggle-mode">🌗 Toggle Mode</button>
-  </div>
+    </a>
+    <div class="top-actions">
+      <button class="toggle-mode" type="button" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </header>
 
-  <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Search artworks...">
-  </div>
+  <main>
+    <section class="gallery-hero">
+      <div>
+        <h1>Artwork Gallery</h1>
+        <p>Browse Cherlyn A. Angcap's anime, chibi, and semi-realistic pieces. Use the filters or search by style to narrow the collection.</p>
+      </div>
+      <div class="count-pill" aria-live="polite">
+        <strong id="visibleCount">0</strong>
+        <span>shown</span>
+      </div>
+    </section>
 
-  <div class="filter-buttons">
-    <button class="active" data-filter="all">All</button>
-    <button data-filter="anime">Anime Style</button>
-    <button data-filter="chibi">Chibi Style</button>
-    <button data-filter="srealistic">Semi Realistic Anime</button>
-  </div>
+    <section class="controls" aria-label="Gallery controls">
+      <div class="search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="search" id="searchInput" placeholder="Search by title or style..." autocomplete="off" />
+      </div>
 
-  <div class="gallery-grid" id="gallery">
-    <!-- Gallery cards will be loaded here -->
-  </div>
+      <div class="filter-buttons">
+        <button class="active" data-filter="all" type="button">All</button>
+        <button data-filter="anime" type="button">Anime</button>
+        <button data-filter="chibi" type="button">Chibi</button>
+        <button data-filter="srealistic" type="button">Semi Realistic</button>
+      </div>
+    </section>
 
-  <div class="modal" id="imageModal">
-    <span class="modal-close" id="closeModal">&times;</span>
-    <img src="" alt="Full Image" id="modalImg">
+    <section class="gallery-grid" id="gallery" aria-label="Artwork gallery"></section>
+    <p class="empty-state" id="emptyState">No artworks match that search yet.</p>
+  </main>
+
+  <div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <button class="modal-close" id="closeModal" type="button" aria-label="Close preview">&times;</button>
+    <img src="" alt="" id="modalImg" />
   </div>
 
   <script>
+    const categoryLabels = {
+      anime: "Anime",
+      chibi: "Chibi",
+      srealistic: "Semi Realistic"
+    };
+
     const cardsData = [
-     
-      //ANIME
-      {src: 'img/anime/Untitled521.png', cat: 'anime'},
-      {src: 'img/anime/Untitled521_20250610211356.png',cat: 'anime'},
-      {src: 'img/anime/Untitled523_20250610202651.png',cat: 'anime'},
-      {src: 'img/anime/82075956-748e-4bf5-b8f4-1cea64e748c7.jpg',cat: 'anime'},
-      {src: 'img/anime/bcb43bcd-33d7-466d-b8ff-8dbcbfa38273.jpg', cat: 'anime'},
-      {src: 'img/anime/Untitled58.png',cat: 'anime'},
-      {src: 'img/anime/Untitled134_20240409112059.png',cat: 'anime'},
-      {src: 'img/anime/Untitled263_20240703111243.png',cat: 'anime'},
-      {src: 'img/anime/Untitled265_20240706210344.png',cat: 'anime'}, 
-      {src: 'img/anime/Untitled529_20250617164647.png',cat: 'anime'},
-      
+      {src: "img/anime/Untitled521.png", cat: "anime"},
+      {src: "img/anime/Untitled521_20250610211356.png", cat: "anime"},
+      {src: "img/anime/Untitled523_20250610202651.png", cat: "anime"},
+      {src: "img/anime/82075956-748e-4bf5-b8f4-1cea64e748c7.jpg", cat: "anime"},
+      {src: "img/anime/bcb43bcd-33d7-466d-b8ff-8dbcbfa38273.jpg", cat: "anime"},
+      {src: "img/anime/Untitled58.png", cat: "anime"},
+      {src: "img/anime/Untitled134_20240409112059.png", cat: "anime"},
+      {src: "img/anime/Untitled263_20240703111243.png", cat: "anime"},
+      {src: "img/anime/Untitled265_20240706210344.png", cat: "anime"},
+      {src: "img/anime/Untitled529_20250617164647.png", cat: "anime"},
+      {src: "img/anime/Untitled532_20250619125732.png", cat: "anime"},
+      {src: "img/chibi/Untitled480.png", cat: "chibi"},
+      {src: "img/chibi/bcf4ff58-a7ea-40b5-82c3-4e8bf483d553.jpg", cat: "chibi"},
+      {src: "img/chibi/Untitled177_20240511203136.png", cat: "chibi"},
+      {src: "img/chibi/Untitled184_20240519202856.png", cat: "chibi"},
+      {src: "img/chibi/Untitled209_20240602172008.png", cat: "chibi"},
+      {src: "img/chibi/Untitled213_20240603231001.png", cat: "chibi"},
+      {src: "img/chibi/Untitled286_20240721104205.png", cat: "chibi"},
+      {src: "img/chibi/Untitled288_20240725185032.png", cat: "chibi"},
+      {src: "img/chibi/Untitled288_20240725185124.png", cat: "chibi"},
+      {src: "img/chibi/Untitled288_20240725185200.png", cat: "chibi"},
+      {src: "img/chibi/Untitled288_20240725185217.png", cat: "chibi"},
+      {src: "img/semi_realistic_anime/cbc69bdf-908f-4f9a-8c75-b484668d95db.jpg", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/received_372656622153915.jpeg", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/received_862418685572099.jpeg", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/received_1437846850100503.jpeg", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/ROYALTY_20250509011601.png", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/Untitled7.png", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/Untitled8.png", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/Untitled72_20240222180914.png", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/Untitled257_Restored.png", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/Untitled275_20240823095354.png", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/Untitled440_20250222121000.png", cat: "srealistic"},
+      {src: "img/semi_realistic_anime/Untitled469_20250416161519.png", cat: "srealistic"}
+    ].map((card, index) => ({
+      ...card,
+      title: `${categoryLabels[card.cat]} Artwork ${index + 1}`
+    }));
 
-      //CHIBI
-      {src: 'img/chibi/Untitled480.png',cat: 'chibi'},
-      {src: 'img/chibi/bcf4ff58-a7ea-40b5-82c3-4e8bf483d553.jpg',cat: 'chibi'},
-      {src: 'img/chibi/Untitled177_20240511203136.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled184_20240519202856.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled209_20240602172008.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled213_20240603231001.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled286_20240721104205.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled288_20240725185032.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled288_20240725185124.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled288_20240725185200.png',cat: 'chibi'},
-      {src: 'img/chibi/Untitled288_20240725185217.png',cat: 'chibi'},
-      
-      
-
-      //srealistic
-
-      {src: 'img/semi_realistic_anime/cbc69bdf-908f-4f9a-8c75-b484668d95db.jpg',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/received_372656622153915.jpeg',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/received_862418685572099.jpeg',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/received_1437846850100503.jpeg',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/ROYALTY_20250509011601.png',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/Untitled7.png',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/Untitled8.png',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/Untitled72_20240222180914.png',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/Untitled257_Restored.png',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/Untitled275_20240823095354.png',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/Untitled440_20250222121000.png',cat: 'srealistic'},
-      {src: 'img/semi_realistic_anime/Untitled469_20250416161519.png',cat: 'srealistic'},
-
-      
-
-
-
-
-    ];
-
-    const gallery = document.getElementById('gallery');
+    const gallery = document.getElementById("gallery");
+    const visibleCount = document.getElementById("visibleCount");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    let activeFilter = "all";
 
     function createCard(data) {
-      const div = document.createElement('div');
+      const div = document.createElement("article");
       div.className = `gallery-card ${data.cat}`;
+      div.dataset.cat = data.cat;
+      div.dataset.search = `${data.title} ${categoryLabels[data.cat]} ${data.cat}`.toLowerCase();
       div.innerHTML = `
-        <div class="gallery-img"><img src="${data.src}" alt="${data.title}"></div>
-
-          
+        <div class="gallery-img">
+          <img src="${data.src}" alt="${data.title}" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3>${data.title}</h3>
+          <span>${categoryLabels[data.cat]}</span>
         </div>`;
       return div;
     }
 
     cardsData.forEach(card => gallery.appendChild(createCard(card)));
 
-    document.querySelectorAll('.filter-buttons button').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.filter-buttons button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.gallery-card').forEach(card => {
-          card.classList.toggle('hide', f !== 'all' && !card.classList.contains(f));
-        });
-      };
-    });
+    function applyFilters() {
+      const searchValue = searchInput.value.trim().toLowerCase();
+      let count = 0;
 
-    const modeToggle = document.querySelector('.toggle-mode');
-    const currentMode = localStorage.getItem('theme');
-    if (currentMode === 'dark') document.body.classList.add('dark');
+      document.querySelectorAll(".gallery-card").forEach(card => {
+        const matchesCategory = activeFilter === "all" || card.dataset.cat === activeFilter;
+        const matchesSearch = !searchValue || card.dataset.search.includes(searchValue);
+        const isVisible = matchesCategory && matchesSearch;
+        card.classList.toggle("hide", !isVisible);
+        if (isVisible) count += 1;
+      });
 
-    modeToggle.onclick = () => {
-      document.body.classList.toggle('dark');
-      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-    };
+      visibleCount.textContent = count;
+      emptyState.classList.toggle("show", count === 0);
+    }
 
-    document.getElementById('searchInput').addEventListener('input', e => {
-      const val = e.target.value.toLowerCase();
-      document.querySelectorAll('.gallery-card').forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.classList.toggle('hide', !text.includes(val));
+    document.querySelectorAll(".filter-buttons button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-buttons button").forEach(button => button.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        applyFilters();
       });
     });
 
-    const modal = document.getElementById('imageModal');
-    const modalImg = document.getElementById('modalImg');
-    const closeModal = document.getElementById('closeModal');
-    document.addEventListener('click', e => {
-      if (e.target.matches('.gallery-img img')) {
-        modalImg.src = e.target.src;
-        modal.classList.add('show');
+    searchInput.addEventListener("input", applyFilters);
+
+    const modeToggle = document.querySelector(".toggle-mode");
+    const modeIcon = modeToggle.querySelector("i");
+    const modeText = modeToggle.querySelector("span");
+
+    function syncThemeLabel() {
+      const isDark = document.body.classList.contains("dark");
+      modeIcon.className = isDark ? "fas fa-sun" : "fas fa-moon";
+      modeText.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+    syncThemeLabel();
+
+    modeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+      syncThemeLabel();
+    });
+
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeModal = document.getElementById("closeModal");
+
+    document.addEventListener("click", event => {
+      if (event.target.matches(".gallery-img img")) {
+        modalImg.src = event.target.src;
+        modalImg.alt = event.target.alt;
+        modal.classList.add("show");
+        closeModal.focus();
       }
     });
-    closeModal.onclick = () => modal.classList.remove('show');
-    modal.onclick = e => { if (e.target === modal) modal.classList.remove('show'); };
+
+    function closePreview() {
+      modal.classList.remove("show");
+      modalImg.src = "";
+      modalImg.alt = "";
+    }
+
+    closeModal.addEventListener("click", closePreview);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closePreview();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("show")) closePreview();
+    });
+
+    applyFilters();
   </script>
 </body>
 </html>

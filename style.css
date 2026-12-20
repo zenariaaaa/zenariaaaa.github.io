@@ -402,11 +402,6 @@ section {
   left: -28px;
 }
 
-.hero-card-bottom {
-  right: -20px;
-  bottom: 34px;
-}
-
 .section-heading {
   display: flex;
   align-items: end;
@@ -816,6 +811,10 @@ footer {
     margin-inline: auto;
   }
 
+  .hero-showcase {
+    order: -1;
+  }
+
   .service-grid,
   .process-grid {
     grid-template-columns: 1fr;
@@ -849,6 +848,39 @@ footer {
   .home {
     min-height: 100vh;
     padding-top: 108px;
+  }
+
+  .home-content {
+    display: contents;
+  }
+
+  .home-content.reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .home-content > .eyebrow {
+    order: 1;
+  }
+
+  .home-content > h1 {
+    order: 2;
+  }
+
+  .home-content > .hero-copy {
+    order: 3;
+  }
+
+  .hero-showcase {
+    order: 4;
+  }
+
+  .home-content > .hero-actions {
+    order: 5;
+  }
+
+  .home-content > .hero-stats {
+    order: 6;
   }
 
   .home h1 {
@@ -902,12 +934,18 @@ footer {
   }
 
   .hero-actions {
-    display: grid;
-    gap: 10px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .cta-button {
-    width: 100%;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    padding-inline: 10px;
+    font-size: 0.86rem;
+    white-space: nowrap;
   }
 
   .hero-card {
@@ -1041,6 +1079,15 @@ footer {
     min-height: 46px;
     padding: 0 18px;
     font-size: 0.92rem;
+  }
+
+  .hero-actions {
+    gap: 5px;
+  }
+
+  .hero-actions .cta-button {
+    padding-inline: 6px;
+    font-size: 0.78rem;
   }
 
   .hero-stats div {

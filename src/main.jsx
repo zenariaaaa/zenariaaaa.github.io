@@ -116,22 +116,21 @@ function App() {
             <p className="eyebrow">Digital Artist &amp; Illustrator</p>
             <h1>Character art with expressive detail and a clean portfolio finish.</h1>
             <p className="hero-copy">I create anime, chibi, and semi-realistic illustrations for original characters, profile art, and personal projects. Each piece is shaped around personality, mood, and clear visual storytelling.</p>
-            <div className="hero-actions"><a href="#work" className="cta-button">View Work</a><a href="#contact" className="cta-button cta-button-secondary">Start a Project</a></div>
+            <div className="hero-actions"><a href="#work" className="cta-button">View Work</a><a href="#contact" className="cta-button cta-button-secondary">Hire Me</a><a href="cv/Angcap%20Curriculum%20Vitae.pdf" className="cta-button cta-button-secondary" download>Download CV</a></div>
             <div className="hero-stats" aria-label="Portfolio highlights"><div><strong>3</strong><span>Core styles</span></div><div><strong>35+</strong><span>Gallery pieces</span></div><div><strong>100%</strong><span>Original artwork</span></div></div>
           </div>
           <div className="hero-showcase reveal">
-            <img className="hero-main-art hero-profile" src="img/profile.jpg" alt="Cherlyn A. Angcap profile portrait" />
+            <img className="hero-main-art hero-profile" src="img/profile.webp" alt="Cherlyn A. Angcap profile portrait" fetchPriority="high" decoding="async" />
             <div className="hero-card hero-card-top"><span>Profile</span><strong>Digital Artist</strong></div>
-            <div className="hero-card hero-card-bottom"><span>Available for</span><strong>Illustration commissions</strong></div>
           </div>
         </section>
 
         <section className="work-section" id="work">
           <div className="section-heading reveal"><p className="section-kicker">Selected Work</p><h2>Recent portfolio pieces</h2><a href="gallery.html" className="text-link">Open full gallery <i className="fas fa-arrow-right"></i></a></div>
           <div className="work-grid">
-            <article className="work-card large reveal"><img src="img/semi_realistic_anime/ROYALTY_20250509011601.png" alt="Semi-realistic anime artwork" /><div className="work-info"><span>Semi Realistic</span><h3>Rendered Character Art</h3></div></article>
-            <article className="work-card reveal"><img src="img/anime/Untitled532_20250619125732.png" alt="Anime character artwork" /><div className="work-info"><span>Anime</span><h3>Expressive Portrait</h3></div></article>
-            <article className="work-card reveal"><img src="img/chibi/Untitled480.png" alt="Chibi character artwork" /><div className="work-info"><span>Chibi</span><h3>Stylized Character</h3></div></article>
+            <article className="work-card large reveal"><img src="img/semi_realistic_anime/ROYALTY_20250509011601.webp" alt="Semi-realistic anime artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Semi Realistic</span><h3>Rendered Character Art</h3></div></article>
+            <article className="work-card reveal"><img src="img/anime/Untitled532_20250619125732.webp" alt="Anime character artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Anime</span><h3>Expressive Portrait</h3></div></article>
+            <article className="work-card reveal"><img src="img/chibi/Untitled480.webp" alt="Chibi character artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Chibi</span><h3>Stylized Character</h3></div></article>
           </div>
         </section>
 
@@ -145,7 +144,7 @@ function App() {
         </section>
 
         <section id="about" className="about">
-          <div className="about-layout"><div className="about-image reveal"><img src="img/ze.png" alt="Cherlyn A. Angcap artwork portrait" /></div>
+          <div className="about-layout"><div className="about-image reveal"><img src="img/ze.webp" alt="Cherlyn A. Angcap artwork portrait" loading="lazy" decoding="async" /></div>
             <div className="about-copy reveal"><p className="section-kicker">About Cherlyn</p><h2>Growing a distinctive illustration voice through character work.</h2>
               <p>I am a digital artist focused on expressive character illustration. My work moves between anime, chibi, and semi-realistic styles while keeping the focus on emotion, silhouette, and a clear finished presentation.</p>
               <p>I enjoy building artwork from a client's character idea into something personal, readable, and portfolio-ready.</p>

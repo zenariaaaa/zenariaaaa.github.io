@@ -367,6 +367,10 @@ section {
   box-shadow: var(--shadow-md);
 }
 
+.hero-profile {
+  object-position: center 30%;
+}
+
 .hero-card {
   position: absolute;
   width: min(230px, 70%);

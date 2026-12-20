@@ -120,9 +120,9 @@ function App() {
             <div className="hero-stats" aria-label="Portfolio highlights"><div><strong>3</strong><span>Core styles</span></div><div><strong>35+</strong><span>Gallery pieces</span></div><div><strong>100%</strong><span>Original artwork</span></div></div>
           </div>
           <div className="hero-showcase reveal">
-            <img className="hero-main-art" src="img/zena.png" alt="Featured Cherlyn A. Angcap character artwork" />
-            <div className="hero-card hero-card-top"><span>Featured</span><strong>Character Illustration</strong></div>
-            <div className="hero-card hero-card-bottom"><span>Available for</span><strong>Personal commissions</strong></div>
+            <img className="hero-main-art hero-profile" src="img/profile.jpg" alt="Cherlyn A. Angcap profile portrait" />
+            <div className="hero-card hero-card-top"><span>Profile</span><strong>Digital Artist</strong></div>
+            <div className="hero-card hero-card-bottom"><span>Available for</span><strong>Illustration commissions</strong></div>
           </div>
         </section>
 

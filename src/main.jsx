@@ -111,8 +111,7 @@ function App() {
           </nav>
           <div className="social-icons" aria-label="Social links">
             <a href="https://www.tiktok.com/@its_zenaria_?_r=1&_t=ZS-93gmOvS03xS" target="_blank" rel="noreferrer" aria-label="TikTok"><i className="fa-brands fa-tiktok"></i></a>
-            <a href="#" target="_blank" rel="noreferrer" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
-            <a href="#" target="_blank" rel="noreferrer" aria-label="YouTube"><i className="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/zen_arria?gwpx=b3ljY3huaGNzNXQz" target="_blank" rel="noreferrer" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
           </div>
         </div>
       </header>
@@ -124,7 +123,7 @@ function App() {
             <h1>Character art with expressive detail and a clean portfolio finish.</h1>
             <p className="hero-copy">I create anime, chibi, and semi-realistic illustrations for original characters, profile art, and personal projects. Each piece is shaped around personality, mood, and clear visual storytelling.</p>
             <div className="hero-actions"><a href="#work" className="cta-button">View Work</a><a href="#contact" className="cta-button cta-button-secondary">Get in Touch</a><a href="cv/Angcap%20Curriculum%20Vitae.pdf" className="cta-button cta-button-secondary" download>Download CV</a></div>
-            <div className="hero-stats" aria-label="Portfolio highlights"><div><strong>3</strong><span>Core styles</span></div><div><strong>35+</strong><span>Gallery pieces</span></div><div><strong>100%</strong><span>Original artwork</span></div></div>
+            <div className="hero-stats" aria-label="Portfolio highlights"><div><strong>3</strong><span>Core styles</span></div><div><strong>45+</strong><span>Gallery pieces</span></div><div><strong>100%</strong><span>Original artwork</span></div></div>
           </div>
           <div className="hero-showcase reveal">
             <img className="hero-main-art hero-profile" src="img/profile.webp" alt="Cherlyn A. Angcap profile portrait" fetchPriority="high" decoding="async" />
@@ -133,7 +132,7 @@ function App() {
         </section>
 
         <section className="work-section" id="work">
-          <div className="section-heading reveal"><p className="section-kicker">Selected Work</p><h2>Recent portfolio pieces</h2><a href="gallery.html" className="text-link">Open full gallery <i className="fas fa-arrow-right"></i></a></div>
+          <div className="section-heading reveal"><p className="section-kicker">Selected Work</p><h2>Artwork Showcase</h2><a href="gallery.html" className="text-link">Open full gallery <i className="fas fa-arrow-right"></i></a></div>
           <div className="work-grid">
             <article className="work-card large reveal"><img src="img/semi_realistic_anime/ROYALTY_20250509011601.webp" alt="Semi-realistic anime artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Semi Realistic</span><h3>Rendered Character Art</h3></div></article>
             <article className="work-card reveal"><img src="img/anime/Untitled532_20250619125732.webp" alt="Anime character artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Anime</span><h3>Expressive Portrait</h3></div></article>
@@ -147,6 +146,7 @@ function App() {
             <article className="achievement-card reveal"><img src="img/achievements/53768889-65a3-4203-9cd1-784a3920ce14.webp" alt="Champion award presentation for a fire safety artwork" loading="lazy" decoding="async" /><div className="achievement-info"><span>Champion</span><h3>Fire Safety Poster Artwork</h3><p>Recognized for an original fire safety illustration.</p></div></article>
             <article className="achievement-card reveal"><img src="img/achievements/777853b4-072c-4606-8898-aa07e063b71a.webp" alt="Visual arts competition recognition poster" loading="lazy" decoding="async" /><div className="achievement-info"><span>Visual Arts</span><h3>Competition Recognition</h3><p>Champion and third-place awards across multiple visual arts categories.</p></div></article>
             <article className="achievement-card reveal"><img src="img/achievements/e3328b3d-e83a-411c-91bc-deae1766a551.webp" alt="Award recipients holding medals at a visual arts event" loading="lazy" decoding="async" /><div className="achievement-info"><span>2024 Intrams</span><h3>Champion</h3><p>Celebrating the dedication behind every finished piece.</p></div></article>
+            <article className="achievement-card reveal"><img src="img/achievements/bae0539d-f732-41ae-8a3f-6f721300b5d3.webp" alt="First-place anti-hazing poster artwork by Cherlyn Angcap" loading="lazy" decoding="async" /><div className="achievement-info"><span>1st Place</span><h3>Anti-Hazing Poster Artwork</h3><p>Recognized as a winning visual arts entry for its message of safety and protection.</p></div></article>
           </div>
         </section>
 
@@ -160,7 +160,7 @@ function App() {
         </section>
 
         <section id="about" className="about">
-          <div className="about-layout"><div className="about-image reveal"><img src="img/ze.webp" alt="Cherlyn A. Angcap artwork portrait" loading="lazy" decoding="async" /></div>
+          <div className="about-layout"><div className="about-image reveal"><img src="img/about.webp" alt="Cherlyn A. Angcap artwork portrait" loading="lazy" decoding="async" /></div>
             <div className="about-copy reveal"><p className="section-kicker">About Cherlyn</p><h2>Growing a distinctive illustration voice through character work.</h2>
               <p>I am a digital artist focused on expressive character illustration. My work moves between anime, chibi, and semi-realistic styles while keeping the focus on emotion, silhouette, and a clear finished presentation.</p>
               <p>I enjoy building artwork from a client's character idea into something personal, readable, and portfolio-ready.</p>
@@ -200,7 +200,6 @@ function App() {
 
       <footer><div className="footer-content"><a className="footer-logo" href="#home">Cherlyn <span>A. Angcap</span></a>
         <p>Digital artist and illustrator creating expressive character artwork.</p>
-        <div className="social-icons footer-social"><a href="#" target="_blank" rel="noreferrer" aria-label="Twitter"><i className="fab fa-twitter"></i></a><a href="#" target="_blank" rel="noreferrer" aria-label="Instagram"><i className="fab fa-instagram"></i></a><a href="#" target="_blank" rel="noreferrer" aria-label="ArtStation"><i className="fab fa-artstation"></i></a><a href="https://www.tiktok.com/@its_zenaria_?_r=1&_t=ZS-93gmOvS03xS" target="_blank" rel="noreferrer" aria-label="TikTok"><i className="fa-brands fa-tiktok"></i></a></div>
         <div className="copyright"><p>&copy; 2026 Cherlyn A. Angcap. All rights reserved.</p></div>
       </div></footer>
     </>

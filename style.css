@@ -474,14 +474,25 @@ body.menu-is-open {
 .text-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  color: var(--plum);
+  min-height: 48px;
+  flex-shrink: 0;
+  padding: 0 18px;
+  border: 1px solid var(--plum);
+  border-radius: 999px;
+  background: var(--plum);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
   font-weight: 850;
   text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .text-link:hover {
-  text-decoration: underline;
+  transform: translateY(-2px);
+  background: var(--rose);
+  box-shadow: var(--shadow-md);
 }
 
 .work-section {

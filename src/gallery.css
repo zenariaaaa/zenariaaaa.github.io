@@ -381,7 +381,7 @@
       }
 
       .gallery-grid {
-        column-count: 2;
+        column-count: 3;
       }
     }
 
@@ -395,7 +395,7 @@
       }
 
       .gallery-grid {
-        column-count: 1;
+        column-count: 3;
         width: min(100% - 28px, 1220px);
         margin-bottom: 42px;
       }

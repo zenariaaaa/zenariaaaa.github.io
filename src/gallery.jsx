@@ -66,6 +66,7 @@ function Gallery() {
   const [dark, setDark] = useState(() => localStorage.getItem("theme") === "dark");
   const [preview, setPreview] = useState(null);
   const closeButton = useRef(null);
+  const lastTrigger = useRef(null);
 
   const visibleArtworks = artworks.filter((artwork) => {
     const matchesCategory = filter === "all" || artwork.category === filter;
@@ -85,7 +86,10 @@ function Gallery() {
       if (event.key === "Escape") setPreview(null);
     };
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      lastTrigger.current?.focus();
+    };
   }, [preview]);
 
   return (
@@ -104,17 +108,17 @@ function Gallery() {
           <div className="count-pill" aria-live="polite"><strong>{visibleArtworks.length}</strong><span>shown</span></div>
         </section>
         <section className="controls" aria-label="Gallery controls">
-          <div className="search-wrap"><i className="fas fa-search"></i><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by title or style..." autoComplete="off" /></div>
+          <div className="search-wrap"><i className="fas fa-search" aria-hidden="true"></i><label className="sr-only" htmlFor="gallery-search">Search artwork</label><input id="gallery-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by title or style..." autoComplete="off" /></div>
           <div className="filter-buttons">
             {[["all", "All"], ["anime", "Anime"], ["chibi", "Chibi"], ["srealistic", "Semi Realistic"]].map(([value, label]) => (
-              <button key={value} className={filter === value ? "active" : ""} type="button" onClick={() => setFilter(value)}>{label}</button>
+              <button key={value} className={filter === value ? "active" : ""} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
             ))}
           </div>
         </section>
         <section className="gallery-grid" aria-label="Artwork gallery">
           {visibleArtworks.map((artwork) => (
             <article className={`gallery-card ${artwork.category}`} key={artwork.src}>
-              <button className="gallery-img" type="button" aria-label={`Preview ${artwork.title}`} onClick={() => setPreview(artwork)}>
+              <button className="gallery-img" type="button" aria-label={`Preview ${artwork.title}`} onClick={(event) => { lastTrigger.current = event.currentTarget; setPreview(artwork); }}>
                 <img src={artwork.src} alt={artwork.title} loading="lazy" decoding="async" />
               </button>
               <div className="gallery-info"><h3>{artwork.title}</h3><span>{categoryLabels[artwork.category]}</span></div>

@@ -17,13 +17,14 @@
   --gold: #c2892e;
   --shadow-sm: 0 12px 34px rgba(23, 21, 29, 0.08);
   --shadow-md: 0 24px 70px rgba(23, 21, 29, 0.16);
-  --radius: 8px;
+  --radius: 14px;
   --radius-lg: 18px;
   --max: 1180px;
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: var(--plum) var(--soft);
 }
 
 body {
@@ -38,8 +39,23 @@ body {
   line-height: 1.6;
 }
 
+::selection {
+  background: rgba(92, 45, 99, 0.18);
+  color: var(--ink);
+}
+
 body::-webkit-scrollbar {
-  width: 0;
+  width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--soft);
+}
+
+body::-webkit-scrollbar-thumb {
+  border: 3px solid var(--soft);
+  border-radius: 999px;
+  background: var(--plum);
 }
 
 a {
@@ -69,6 +85,7 @@ button {
 .container,
 .home,
 .work-section,
+.achievements-section,
 .services-section,
 .about-layout,
 .process-section,
@@ -99,6 +116,10 @@ section {
   padding: 9px 0;
   background: rgba(251, 247, 242, 0.95);
   box-shadow: var(--shadow-sm);
+}
+
+body.menu-is-open {
+  overflow: hidden;
 }
 
 .container {
@@ -218,6 +239,15 @@ section {
   transition: right 0.3s ease;
 }
 
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  border: 0;
+  background: rgba(23, 21, 29, 0.24);
+  cursor: default;
+}
+
 .slide-menu.is-open {
   right: 0;
 }
@@ -301,6 +331,12 @@ section {
   transform: translateY(-2px);
   background: var(--plum);
   box-shadow: var(--shadow-md);
+}
+
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
 }
 
 .cta-button-secondary {
@@ -504,6 +540,62 @@ section {
   background: #fff;
 }
 
+.achievements-section {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(194, 137, 46, 0.12), transparent 24rem),
+    #f7f0ea;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.achievement-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.achievement-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #24232a;
+}
+
+.achievement-info {
+  padding: 20px 20px 22px;
+}
+
+.achievement-info span {
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.achievement-info h3 {
+  margin-top: 5px;
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.achievement-info p {
+  margin-top: 9px;
+  color: var(--muted);
+}
+
 .service-grid,
 .process-grid {
   display: grid;
@@ -641,6 +733,12 @@ section {
 
 .contact-details a:hover {
   color: var(--plum);
+}
+
+.contact-details a i {
+  width: 20px;
+  color: var(--plum);
+  text-align: center;
 }
 
 .contact-form {
@@ -837,6 +935,7 @@ footer {
   .container,
   .home,
   .work-section,
+  .achievements-section,
   .services-section,
   .about-layout,
   .process-section,
@@ -871,11 +970,11 @@ footer {
     order: 3;
   }
 
-  .hero-showcase {
+  .home-content > .hero-actions {
     order: 4;
   }
 
-  .home-content > .hero-actions {
+  .hero-showcase {
     order: 5;
   }
 
@@ -909,6 +1008,11 @@ footer {
     gap: 14px;
   }
 
+  .achievement-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
   .work-card {
     min-height: 230px;
   }
@@ -934,18 +1038,21 @@ footer {
   }
 
   .hero-actions {
-    display: flex;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .cta-button {
-    width: auto;
     min-width: 0;
-    flex: 1 1 0;
+    width: 100%;
     padding-inline: 10px;
     font-size: 0.86rem;
     white-space: nowrap;
+  }
+
+  .hero-actions .cta-button:last-child {
+    grid-column: 1 / -1;
   }
 
   .hero-card {
@@ -1045,6 +1152,7 @@ footer {
   .container,
   .home,
   .work-section,
+  .achievements-section,
   .services-section,
   .about-layout,
   .process-section,

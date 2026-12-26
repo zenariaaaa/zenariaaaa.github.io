@@ -45,6 +45,11 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle("menu-is-open", menuOpen);
+    return () => document.body.classList.remove("menu-is-open");
+  }, [menuOpen]);
+
   async function sendInquiry(event) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -65,7 +70,7 @@ function App() {
       });
       const data = await response.json();
       if (response.status === 200) {
-        setFormMessage({ type: "success", text: "Inquiry sent successfully." });
+        setFormMessage({ type: "success", text: "Message sent successfully." });
         form.reset();
       } else {
         setFormMessage({ type: "error", text: data.message || "Something went wrong." });
@@ -91,14 +96,16 @@ function App() {
             <ul>
               <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
               <li><a href="#work" onClick={() => setMenuOpen(false)}>Work</a></li>
+              <li><a href="#achievements" onClick={() => setMenuOpen(false)}>Achievements</a></li>
               <li><a href="#services" onClick={() => setMenuOpen(false)}>Services</a></li>
               <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
               <li><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
             </ul>
           </nav>
+          {menuOpen && <button className="menu-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)}></button>}
           <nav className="main-nav" aria-label="Main navigation">
             <ul>
-              <li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li>
+              <li><a href="#work">Work</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li>
               <li><a href="gallery.html">Gallery</a></li><li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
@@ -116,7 +123,7 @@ function App() {
             <p className="eyebrow">Digital Artist &amp; Illustrator</p>
             <h1>Character art with expressive detail and a clean portfolio finish.</h1>
             <p className="hero-copy">I create anime, chibi, and semi-realistic illustrations for original characters, profile art, and personal projects. Each piece is shaped around personality, mood, and clear visual storytelling.</p>
-            <div className="hero-actions"><a href="#work" className="cta-button">View Work</a><a href="#contact" className="cta-button cta-button-secondary">Hire Me</a><a href="cv/Angcap%20Curriculum%20Vitae.pdf" className="cta-button cta-button-secondary" download>Download CV</a></div>
+            <div className="hero-actions"><a href="#work" className="cta-button">View Work</a><a href="#contact" className="cta-button cta-button-secondary">Get in Touch</a><a href="cv/Angcap%20Curriculum%20Vitae.pdf" className="cta-button cta-button-secondary" download>Download CV</a></div>
             <div className="hero-stats" aria-label="Portfolio highlights"><div><strong>3</strong><span>Core styles</span></div><div><strong>35+</strong><span>Gallery pieces</span></div><div><strong>100%</strong><span>Original artwork</span></div></div>
           </div>
           <div className="hero-showcase reveal">
@@ -131,6 +138,15 @@ function App() {
             <article className="work-card large reveal"><img src="img/semi_realistic_anime/ROYALTY_20250509011601.webp" alt="Semi-realistic anime artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Semi Realistic</span><h3>Rendered Character Art</h3></div></article>
             <article className="work-card reveal"><img src="img/anime/Untitled532_20250619125732.webp" alt="Anime character artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Anime</span><h3>Expressive Portrait</h3></div></article>
             <article className="work-card reveal"><img src="img/chibi/Untitled480.webp" alt="Chibi character artwork" loading="lazy" decoding="async" /><div className="work-info"><span>Chibi</span><h3>Stylized Character</h3></div></article>
+          </div>
+        </section>
+
+        <section className="achievements-section" id="achievements">
+          <div className="section-heading centered reveal"><p className="section-kicker">Achievements</p><h2>Creative work worth celebrating</h2><p>Selected moments and recognitions from my visual arts journey.</p></div>
+          <div className="achievement-grid">
+            <article className="achievement-card reveal"><img src="img/achievements/53768889-65a3-4203-9cd1-784a3920ce14.webp" alt="Champion award presentation for a fire safety artwork" loading="lazy" decoding="async" /><div className="achievement-info"><span>Champion</span><h3>Fire Safety Poster Artwork</h3><p>Recognized for an original fire safety illustration.</p></div></article>
+            <article className="achievement-card reveal"><img src="img/achievements/777853b4-072c-4606-8898-aa07e063b71a.webp" alt="Visual arts competition recognition poster" loading="lazy" decoding="async" /><div className="achievement-info"><span>Visual Arts</span><h3>Competition Recognition</h3><p>Champion and third-place awards across multiple visual arts categories.</p></div></article>
+            <article className="achievement-card reveal"><img src="img/achievements/e3328b3d-e83a-411c-91bc-deae1766a551.webp" alt="Award recipients holding medals at a visual arts event" loading="lazy" decoding="async" /><div className="achievement-info"><span>2024 Intrams</span><h3>Champion</h3><p>Celebrating the dedication behind every finished piece.</p></div></article>
           </div>
         </section>
 
@@ -161,21 +177,21 @@ function App() {
         </section>
 
         <section id="contact" className="contact"><div className="contact-layout">
-          <div className="contact-copy reveal"><p className="section-kicker">Contact</p><h2>Have a character idea ready?</h2><p>Send the details and I will review the concept, style direction, and scope.</p>
-            <div className="contact-details"><a href="cherlynangcap541@gmail.com"><i className="fas fa-envelope"></i>cherlynangcap541@gmail.com</a><a href="gallery.html"><i className="fas fa-images"></i> Browse full gallery</a></div>
+          <div className="contact-copy reveal"><p className="section-kicker">Contact</p><h2>Let’s work together</h2><p>Have an opportunity, project, or collaboration in mind? Send me a message and I’ll get back to you soon.</p>
+            <div className="contact-details"><a href="mailto:cherlynangcap541@gmail.com"><i className="fas fa-envelope"></i>cherlynangcap541@gmail.com</a></div>
           </div>
           <div className="contact-form reveal"><form onSubmit={sendInquiry}>
             <input type="hidden" name="access_key" value="929dcce5-471a-4eb7-855e-bde0e72ce762" />
             <input
   type="hidden"
   name="subject"
-  value="New Character Design Inquiry"
+  value="New Portfolio Inquiry"
 />
             <div className="form-group"><label htmlFor="name">Name</label><input id="name" type="text" name="name" placeholder="Your name" required data-validate="Please enter your name" /></div>
             <div className="form-group"><label htmlFor="email">Email</label><input id="email" type="email" name="email" placeholder="your@email.com" required data-validate="Please enter a valid email" /></div>
-            <div className="form-group"><label htmlFor="message">Project Details</label><textarea id="message" name="message" placeholder="Tell me about the character, style, pose, mood, deadline, and references." required data-validate="Please write your message"></textarea></div>
+            <div className="form-group"><label htmlFor="message">Message</label><textarea id="message" name="message" placeholder="Tell me about your opportunity, project, or collaboration idea." required data-validate="Please write your message"></textarea></div>
             <input type="checkbox" name="botcheck" className="hidden" />
-            <button type="submit" disabled={submitting}>Send Inquiry</button>
+            <button type="submit" disabled={submitting}>Get in Touch</button>
             <div className={`loading-spinner${submitting ? " show" : ""}`} aria-hidden="true"><i className="fas fa-spinner fa-spin"></i></div>
             <div id="result" className={formMessage.type} role="status" aria-live="polite">{formMessage.text}</div>
           </form></div>

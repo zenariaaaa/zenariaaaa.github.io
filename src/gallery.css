@@ -381,7 +381,8 @@
       }
 
       .gallery-grid {
-        column-count: 3;
+        column-count: 2;
+        column-gap: 14px;
       }
     }
 
@@ -395,7 +396,8 @@
       }
 
       .gallery-grid {
-        column-count: 3;
+        column-count: 2;
+        column-gap: 12px;
         width: min(100% - 28px, 1220px);
         margin-bottom: 42px;
       }
@@ -420,6 +422,20 @@
         min-height: 36px;
         padding: 0 10px;
         font-size: 0.86rem;
+      }
+
+      .filter-buttons button:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .gallery-info {
+        display: block;
+        padding: 11px 12px 12px;
+      }
+
+      .gallery-info span {
+        display: inline-block;
+        margin-top: 8px;
       }
     }
 
@@ -448,7 +464,7 @@
       }
 
       .gallery-info {
-        padding: 10px 11px;
+        padding: 10px 11px 11px;
       }
 
       .gallery-info h3 {

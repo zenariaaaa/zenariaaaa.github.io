@@ -6,6 +6,7 @@ const categoryLabels = {
   anime: "Anime",
   chibi: "Chibi",
   srealistic: "Semi Realistic",
+  graphic: "Graphic Design",
 };
 
 const artworks = [
@@ -54,11 +55,25 @@ const artworks = [
   ["img/semi_realistic_anime/Untitled440_20250222121000.webp", "srealistic"],
   ["img/semi_realistic_anime/Untitled469_20250416161519.webp", "srealistic"],
   ["img/semi_realistic_anime/Untitled666_20260213184300.webp", "srealistic"],
+  ["img/Graphic_design/f7ebd924-dc43-42df-8cbd-79aa66880dba.webp", "graphic"],
+  ["img/Graphic_design/8850269f-b8f1-4538-a147-87c4a7ffa480.webp", "graphic"],
+  ["img/Graphic_design/75be4646-3aaf-4296-a7ed-2e99379c0100.webp", "graphic"],
+  ["img/Graphic_design/5b9acf8d-e283-43fe-bc3a-5680ba67f261.webp", "graphic"],
+  ["img/Graphic_design/3e5e2e67-20ed-4c78-9198-a43e975d6dd8.webp", "graphic"],
+  ["img/Graphic_design/26578759-75a6-46f9-8c61-4707d689370b.webp", "graphic"],
+  ["img/Graphic_design/24e636ba-ecda-47f8-842a-14acf15aaca5.webp", "graphic"],
+  ["img/Graphic_design/1ff18b87-7e83-492e-bd58-08fa2bf8a854.webp", "graphic"],
 ].map(([src, category], index) => ({
   src,
   category,
   title: `${categoryLabels[category]} Artwork ${index + 1}`,
 }));
+
+const categoryArtworkCounts = {};
+artworks.forEach((artwork) => {
+  categoryArtworkCounts[artwork.category] = (categoryArtworkCounts[artwork.category] || 0) + 1;
+  artwork.title = categoryLabels[artwork.category] + " Artwork " + categoryArtworkCounts[artwork.category];
+});
 
 function Gallery() {
   const [filter, setFilter] = useState("all");
@@ -104,13 +119,13 @@ function Gallery() {
       </header>
       <main>
         <section className="gallery-hero">
-          <div><h1>Artwork Gallery</h1><p>Browse Cherlyn A. Angcap's anime, chibi, and semi-realistic pieces. Use the filters or search by style to narrow the collection.</p></div>
+          <div><h1>Artwork Gallery</h1><p>Browse Cherlyn A. Angcap's anime, chibi, semi-realistic, and graphic design pieces from the Graphic_design collection. Use the filters or search by style to narrow the collection.</p></div>
           <div className="count-pill" aria-live="polite"><strong>{visibleArtworks.length}</strong><span>shown</span></div>
         </section>
         <section className="controls" aria-label="Gallery controls">
           <div className="search-wrap"><i className="fas fa-search" aria-hidden="true"></i><label className="sr-only" htmlFor="gallery-search">Search artwork</label><input id="gallery-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by title or style..." autoComplete="off" /></div>
           <div className="filter-buttons">
-            {[["all", "All"], ["anime", "Anime"], ["chibi", "Chibi"], ["srealistic", "Semi Realistic"]].map(([value, label]) => (
+            {[["all", "All"], ["anime", "Anime"], ["chibi", "Chibi"], ["srealistic", "Semi Realistic"], ["graphic", "Graphic Design"]].map(([value, label]) => (
               <button key={value} className={filter === value ? "active" : ""} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
             ))}
           </div>

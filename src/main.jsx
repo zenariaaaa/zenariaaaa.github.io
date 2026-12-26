@@ -162,10 +162,15 @@ function App() {
 
         <section id="contact" className="contact"><div className="contact-layout">
           <div className="contact-copy reveal"><p className="section-kicker">Contact</p><h2>Have a character idea ready?</h2><p>Send the details and I will review the concept, style direction, and scope.</p>
-            <div className="contact-details"><a href="mailto:morizayne@gmail.com"><i className="fas fa-envelope"></i> morizayne@gmail.com</a><a href="gallery.html"><i className="fas fa-images"></i> Browse full gallery</a></div>
+            <div className="contact-details"><a href="cherlynangcap541@gmail.com"><i className="fas fa-envelope"></i>cherlynangcap541@gmail.com</a><a href="gallery.html"><i className="fas fa-images"></i> Browse full gallery</a></div>
           </div>
           <div className="contact-form reveal"><form onSubmit={sendInquiry}>
-            <input type="hidden" name="access_key" value="1faa8a37-89c1-4175-991f-8b3a17c5985d" />
+            <input type="hidden" name="access_key" value="929dcce5-471a-4eb7-855e-bde0e72ce762" />
+            <input
+  type="hidden"
+  name="subject"
+  value="New Character Design Inquiry"
+/>
             <div className="form-group"><label htmlFor="name">Name</label><input id="name" type="text" name="name" placeholder="Your name" required data-validate="Please enter your name" /></div>
             <div className="form-group"><label htmlFor="email">Email</label><input id="email" type="email" name="email" placeholder="your@email.com" required data-validate="Please enter a valid email" /></div>
             <div className="form-group"><label htmlFor="message">Project Details</label><textarea id="message" name="message" placeholder="Tell me about the character, style, pose, mood, deadline, and references." required data-validate="Please write your message"></textarea></div>

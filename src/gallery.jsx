@@ -9,6 +9,15 @@ const categoryLabels = {
 };
 
 const artworks = [
+  ["img/anime/IMG_20260909_211746.webp", "anime"],
+  ["img/anime/IMG_20261022_220615.webp", "anime"],
+  ["img/anime/Untitled494_20250424232527.webp", "anime"],
+  ["img/anime/Untitled630_20260210220720.webp", "anime"],
+  ["img/anime/Untitled655_20260124165842.webp", "anime"],
+  ["img/anime/Untitled684_20260411135110.webp", "anime"],
+  ["img/anime/Untitled693_20260430094813.webp", "anime"],
+  ["img/anime/Untitled744.webp", "anime"],
+  ["img/anime/Untitled746_20260711194156.webp", "anime"],
   ["img/anime/Untitled521.webp", "anime"],
   ["img/anime/Untitled521_20250610211356.webp", "anime"],
   ["img/anime/Untitled523_20250610202651.webp", "anime"],
@@ -28,9 +37,10 @@ const artworks = [
   ["img/chibi/Untitled213_20240603231001.webp", "chibi"],
   ["img/chibi/Untitled286_20240721104205.webp", "chibi"],
   ["img/chibi/Untitled288_20240725185032.webp", "chibi"],
-  ["img/chibi/Untitled288_20240725185124.webp", "chibi"],
-  ["img/chibi/Untitled288_20240725185200.webp", "chibi"],
-  ["img/chibi/Untitled288_20240725185217.webp", "chibi"],
+  ["img/chibi/Untitled296_20250810000913.webp", "chibi"],
+  ["img/chibi/Untitled455_20250315204617.webp", "chibi"],
+  ["img/chibi/Untitled572_20250802231354.webp", "chibi"],
+  ["img/chibi/Untitled792_20261226094701.webp", "chibi"],
   ["img/semi_realistic_anime/cbc69bdf-908f-4f9a-8c75-b484668d95db.webp", "srealistic"],
   ["img/semi_realistic_anime/received_372656622153915.webp", "srealistic"],
   ["img/semi_realistic_anime/received_862418685572099.webp", "srealistic"],
@@ -43,6 +53,7 @@ const artworks = [
   ["img/semi_realistic_anime/Untitled275_20240823095354.webp", "srealistic"],
   ["img/semi_realistic_anime/Untitled440_20250222121000.webp", "srealistic"],
   ["img/semi_realistic_anime/Untitled469_20250416161519.webp", "srealistic"],
+  ["img/semi_realistic_anime/Untitled666_20260213184300.webp", "srealistic"],
 ].map(([src, category], index) => ({
   src,
   category,

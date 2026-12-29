@@ -121,7 +121,7 @@ function App() {
           <div className="home-content reveal">
             <p className="eyebrow">Digital Artist &amp; Illustrator</p>
             <h1>Character art with expressive detail and a clean portfolio finish.</h1>
-            <p className="hero-copy">I create anime, chibi, semi-realistic, and graphic design artwork for original characters, profile art, and personal projects. Each piece is shaped around personality, mood, and clear visual storytelling.</p>
+            <p className="hero-copy">I create <strong>anime, chibi, semi-realistic, and graphic design</strong> artwork for original characters, profile art, and personal projects. Each piece is shaped around personality, mood, and clear visual storytelling. <strong>I also make custom stickers.</strong></p>
             <div className="hero-actions"><a href="#work" className="cta-button">View Work</a><a href="#contact" className="cta-button cta-button-secondary">Get in Touch</a><a href="cv/Angcap%20Curriculum%20Vitae.pdf" className="cta-button cta-button-secondary" download>Download CV</a></div>
             <div className="hero-stats" aria-label="Portfolio highlights"><div><strong>4</strong><span>Core styles</span></div><div><strong>53+</strong><span>Gallery pieces</span></div><div><strong>100%</strong><span>Original artwork</span></div></div>
           </div>
